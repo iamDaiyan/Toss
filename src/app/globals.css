@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --vt-background: #fdf3ff;
+    --vt-error: #b41340;
+    --vt-error-container: #f74b6d;
+    --vt-error-dim: #a70138;
+    --vt-inverse-on-surface: #aa94c1;
+    --vt-inverse-primary: #9d79ff;
+    --vt-inverse-surface: #16052a;
+    --vt-on-background: #38274c;
+    --vt-on-error: #ffefef;
+    --vt-on-error-container: #510017;
+    --vt-on-primary: #f7f0ff;
+    --vt-on-primary-container: #2a0070;
+    --vt-on-primary-fixed: #000000;
+    --vt-on-primary-fixed-variant: #350088;
+    --vt-on-secondary: #e2f6ff;
+    --vt-on-secondary-container: #004e61;
+    --vt-on-secondary-fixed: #003a48;
+    --vt-on-secondary-fixed-variant: #00586d;
+    --vt-on-surface: #38274c;
+    --vt-on-surface-variant: #67537c;
+    --vt-on-tertiary: #ffeff0;
+    --vt-on-tertiary-container: #66002b;
+    --vt-on-tertiary-fixed: #380014;
+    --vt-on-tertiary-fixed-variant: #770033;
+    --vt-outline: #836e99;
+    --vt-outline-variant: #bba4d2;
+    --vt-primary: #6a1cf6;
+    --vt-primary-container: #ac8eff;
+    --vt-primary-dim: #5d00e3;
+    --vt-primary-fixed: #ac8eff;
+    --vt-primary-fixed-dim: #a07dff;
+    --vt-secondary: #00647b;
+    --vt-secondary-container: #80deff;
+    --vt-secondary-dim: #00576c;
+    --vt-secondary-fixed: #80deff;
+    --vt-secondary-fixed-dim: #37d4ff;
+    --vt-surface: #fdf3ff;
+    --vt-surface-bright: #fdf3ff;
+    --vt-surface-container: #f3e2ff;
+    --vt-surface-container-high: #efdbff;
+    --vt-surface-container-highest: #ebd4ff;
+    --vt-surface-container-low: #f9edff;
+    --vt-surface-container-lowest: #ffffff;
+    --vt-surface-dim: #e5caff;
+    --vt-surface-tint: #6a1cf6;
+    --vt-surface-variant: #ebd4ff;
+    --vt-tertiary: #b60051;
+    --vt-tertiary-container: #ff8fa9;
+    --vt-tertiary-dim: #a00047;
+    --vt-tertiary-fixed: #ff8fa9;
+    --vt-tertiary-fixed-dim: #ff769b;
+    
+    --vt-font-headline: "Plus Jakarta Sans", sans-serif;
+    --vt-font-body: "Be Vietnam Pro", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+    --vt-background: #12121f;
+    --vt-error: #ffb4ab;
+    --vt-error-container: #93000a;
+    --vt-error-dim: #ffb4ab; 
+    --vt-inverse-on-surface: #2f2f3d;
+    --vt-inverse-primary: #00677f;
+    --vt-inverse-surface: #e3e0f3;
+    --vt-on-background: #e3e0f3;
+    --vt-on-error: #690005;
+    --vt-on-error-container: #ffdad6;
+    --vt-on-primary: #003543;
+    --vt-on-primary-container: #00566a;
+    --vt-on-primary-fixed: #001f28;
+    --vt-on-primary-fixed-variant: #004e60;
+    --vt-on-secondary: #213242;
+    --vt-on-secondary-container: #a6b7cb;
+    --vt-on-secondary-fixed: #0b1d2c;
+    --vt-on-secondary-fixed-variant: #384859;
+    --vt-on-surface: #e3e0f3;
+    --vt-on-surface-variant: #bbc9cf;
+    --vt-on-tertiary: #001b97;
+    --vt-on-tertiary-container: #0830e4;
+    --vt-on-tertiary-fixed: #000d5f;
+    --vt-on-tertiary-fixed-variant: #0029d2;
+    --vt-outline: #859399;
+    --vt-outline-variant: #3c494e;
+    --vt-primary: #a5e7ff;
+    --vt-primary-container: #00d2ff;
+    --vt-primary-dim: #a5e7ff;
+    --vt-primary-fixed: #b6ebff;
+    --vt-primary-fixed-dim: #47d6ff;
+    --vt-secondary: #b7c8dc;
+    --vt-secondary-container: #384859;
+    --vt-secondary-dim: #b7c8dc;
+    --vt-secondary-fixed: #d3e4f9;
+    --vt-secondary-fixed-dim: #b7c8dc;
+    --vt-surface: #12121f;
+    --vt-surface-bright: #383846;
+    --vt-surface-container: #1f1e2b;
+    --vt-surface-container-high: #292936;
+    --vt-surface-container-highest: #343341;
+    --vt-surface-container-low: #1a1a27;
+    --vt-surface-container-lowest: #0d0d19;
+    --vt-surface-dim: #12121f;
+    --vt-surface-tint: #47d6ff;
+    --vt-surface-variant: #343341;
+    --vt-tertiary: #d8dbff;
+    --vt-tertiary-container: #b5bdff;
+    --vt-tertiary-dim: #d8dbff;
+    --vt-tertiary-fixed: #dfe0ff;
+    --vt-tertiary-fixed-dim: #bbc3ff;
+
+    --vt-font-headline: "Space Grotesk", sans-serif;
+    --vt-font-body: "Inter", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+    --color-background: var(--vt-background);
+    --color-error: var(--vt-error);
+    --color-error-container: var(--vt-error-container);
+    --color-error-dim: var(--vt-error-dim);
+    --color-inverse-on-surface: var(--vt-inverse-on-surface);
+    --color-inverse-primary: var(--vt-inverse-primary);
+    --color-inverse-surface: var(--vt-inverse-surface);
+    --color-on-background: var(--vt-on-background);
+    --color-on-error: var(--vt-on-error);
+    --color-on-error-container: var(--vt-on-error-container);
+    --color-on-primary: var(--vt-on-primary);
+    --color-on-primary-container: var(--vt-on-primary-container);
+    --color-on-primary-fixed: var(--vt-on-primary-fixed);
+    --color-on-primary-fixed-variant: var(--vt-on-primary-fixed-variant);
+    --color-on-secondary: var(--vt-on-secondary);
+    --color-on-secondary-container: var(--vt-on-secondary-container);
+    --color-on-secondary-fixed: var(--vt-on-secondary-fixed);
+    --color-on-secondary-fixed-variant: var(--vt-on-secondary-fixed-variant);
+    --color-on-surface: var(--vt-on-surface);
+    --color-on-surface-variant: var(--vt-on-surface-variant);
+    --color-on-tertiary: var(--vt-on-tertiary);
+    --color-on-tertiary-container: var(--vt-on-tertiary-container);
+    --color-on-tertiary-fixed: var(--vt-on-tertiary-fixed);
+    --color-on-tertiary-fixed-variant: var(--vt-on-tertiary-fixed-variant);
+    --color-outline: var(--vt-outline);
+    --color-outline-variant: var(--vt-outline-variant);
+    --color-primary: var(--vt-primary);
+    --color-primary-container: var(--vt-primary-container);
+    --color-primary-dim: var(--vt-primary-dim);
+    --color-primary-fixed: var(--vt-primary-fixed);
+    --color-primary-fixed-dim: var(--vt-primary-fixed-dim);
+    --color-secondary: var(--vt-secondary);
+    --color-secondary-container: var(--vt-secondary-container);
+    --color-secondary-dim: var(--vt-secondary-dim);
+    --color-secondary-fixed: var(--vt-secondary-fixed);
+    --color-secondary-fixed-dim: var(--vt-secondary-fixed-dim);
+    --color-surface: var(--vt-surface);
+    --color-surface-bright: var(--vt-surface-bright);
+    --color-surface-container: var(--vt-surface-container);
+    --color-surface-container-high: var(--vt-surface-container-high);
+    --color-surface-container-highest: var(--vt-surface-container-highest);
+    --color-surface-container-low: var(--vt-surface-container-low);
+    --color-surface-container-lowest: var(--vt-surface-container-lowest);
+    --color-surface-dim: var(--vt-surface-dim);
+    --color-surface-tint: var(--vt-surface-tint);
+    --color-surface-variant: var(--vt-surface-variant);
+    --color-tertiary: var(--vt-tertiary);
+    --color-tertiary-container: var(--vt-tertiary-container);
+    --color-tertiary-dim: var(--vt-tertiary-dim);
+    --color-tertiary-fixed: var(--vt-tertiary-fixed);
+    --color-tertiary-fixed-dim: var(--vt-tertiary-fixed-dim);
+
+    --font-headline: var(--vt-font-headline);
+    --font-body: var(--vt-font-body);
+    --font-label: var(--vt-font-headline);
+
+    --radius-DEFAULT: 1rem;
+    --radius-lg: 2rem;
+    --radius-xl: 3rem;
+    --radius-full: 9999px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-headline);
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; 
+}
+
+.glass-card { 
+  backdrop-filter: blur(20px); 
+  background: var(--color-surface-container);
+  transition: all 0.4s ease;
+}
+
+.spin-wheel-container { 
+  position: relative; 
+  width: 400px; 
+  height: 400px; 
+  border-radius: 50%; 
+  border: 8px solid var(--color-surface-container-lowest); 
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1); 
+  overflow: hidden; 
+  transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1); 
+}
+
+.pointer { 
+  position: absolute; 
+  top: -10px; 
+  left: 50%; 
+  transform: translateX(-50%); 
+  width: 0; 
+  height: 0; 
+  border-left: 20px solid transparent; 
+  border-right: 20px solid transparent; 
+  border-top: 30px solid var(--color-tertiary); 
+  z-index: 20; 
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); 
+  transition: border-top-color 0.4s ease;
 }
